@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="700" height="470" rx="14" fill="#ffffff"/>
+
+  <!-- axes -->
+  <g stroke="#d1d5db" stroke-width="1.5">
+    <line x1="40" y1="420" x2="680" y2="420"/>
+    <line x1="40" y1="420" x2="40" y2="20"/>
+  </g>
+
+  <!-- topic clusters -->
+  <circle cx="190" cy="160" r="105" fill="#e8f0fe" stroke="#93b4ef" stroke-width="1.5"/>
+  <circle cx="545" cy="120" r="90" fill="#f3e8ff" stroke="#c4a5ef" stroke-width="1.5"/>
+  <circle cx="480" cy="305" r="80" fill="#e6f4ea" stroke="#94cfa9" stroke-width="1.5"/>
+
+  <g font-size="12" font-weight="700" fill="#6b7280" letter-spacing="1">
+    <text x="95" y="48">TOPIC: REFUNDS</text>
+    <text x="480" y="24">TOPIC: PRICING</text>
+    <text x="420" y="405">TOPIC: LOCATION</text>
+  </g>
+
+  <!-- distance lines from the question -->
+  <g stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <line x1="215" y1="165" x2="130" y2="120" stroke="#dc2626"/>
+    <line x1="215" y1="165" x2="120" y2="200" stroke="#dc2626"/>
+    <line x1="215" y1="165" x2="430" y2="290" stroke="#9ca3af"/>
+  </g>
+  <text x="232" y="262" font-size="11" font-style="italic" fill="#6b7280">far away = unrelated</text>
+
+  <!-- chunk points -->
+  <g fill="#3b6fd8">
+    <circle cx="130" cy="120" r="6"/>
+    <circle cx="120" cy="200" r="6"/>
+  </g>
+  <g fill="#8b5cf6">
+    <circle cx="490" cy="100" r="6"/>
+    <circle cx="510" cy="150" r="6"/>
+  </g>
+  <g fill="#2e8b57">
+    <circle cx="430" cy="290" r="6"/>
+    <circle cx="455" cy="335" r="6"/>
+  </g>
+
+  <g font-size="12" fill="#1f2937">
+    <text x="140" y="115">"Refunds allowed within 30 days"</text>
+    <text x="130" y="219">"Money-back guarantee"</text>
+    <text x="500" y="104">"Premium plan: $20/month"</text>
+    <text x="520" y="154">"Basic plan is free"</text>
+    <text x="440" y="294">"Our office is in Berlin"</text>
+    <text x="465" y="339">"Visit our HQ"</text>
+  </g>
+
+  <!-- the question -->
+  <polygon points="215,152 219,161 229,162 221,168 224,178 215,172 206,178 209,168 201,162 211,161" fill="#dc2626"/>
+  <text x="232" y="164" font-size="13" font-weight="700" fill="#dc2626">"Can I get my money back?"</text>
+  <text x="232" y="180" font-size="11" fill="#dc2626">(the question)</text>
+
+  <text x="350" y="443" font-size="12" text-anchor="middle" fill="#4b5563">Each dot is a piece of text turned into a vector. Similar meaning = close together.</text>
+  <text x="350" y="460" font-size="10" text-anchor="middle" fill="#9ca3af">Real vectors have hundreds of numbers (dimensions). Drawn here in 2D so we can see them.</text>
+</svg>
