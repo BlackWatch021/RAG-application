@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets (API keys) — never commit these
+.env
+.env.*
+!.env.example
+
+# Generated data (rebuild with `npm run ingest`)
+v0/data/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

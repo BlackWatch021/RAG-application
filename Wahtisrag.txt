@@ -1,0 +1,15 @@
+Wahtisrag
+In this time of AI, where we have lot of options to choose from, and where each model is excellent and are trained on vast data which makes them good for general purpose task, like asnwering some simple text to helping in code generation and to book tickets. These our quite general task. But imagine a situation, there is a firm/company/startup. They have their own policies, their own terms and conditions etc. Which aren't in public and these models can't be trained on them, or even if they are public, in general no model will be trained on those cause they don't target vast majority of people plus it has really small use case, mostly limited to that firm. 
+
+For that we have RAG, in a typical model, we gave them extrnal source of truth which they can refer to answer the questions. Like a company can give their policies, terms and condition, their services etc. Now the model can use these to answer questions specific to the firm. Now an employee or a user can ask the bot (mostly a bot is used for this) their queries. 
+Like the terms and condition for some situation
+How the firm can help me
+My budget is xx , you u suggest me some good plans 
+
+
+This way, firm don't had to train a new model plus handle its deploymend which is an expensive task, plus they can use already build models to answer specific questions related to them, still the model won't make this data available to other public, 
+
+So in a nut shell
+Cheap alternate
+No data leak headache 
+
