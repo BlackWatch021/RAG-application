@@ -1,4 +1,4 @@
-import { readdir, readFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 type Chunk = {
@@ -16,7 +16,9 @@ const chunkSize = 800;
 const chunkOverlap = 150;
 
 const DOCS_DIR = path.join(import.meta.dirname, "..", "docs");
-const loadDocuments = async (folderPath: string) => {
+const DATA_DIR = path.join(import.meta.dirname, "..", "data");
+await mkdir(DATA_DIR, { recursive: true });
+export const loadDocuments = async (folderPath: string) => {
   try {
     // 1. Get files in the folder
     const entries = await readdir(folderPath);
@@ -40,31 +42,61 @@ const loadDocuments = async (folderPath: string) => {
   }
 };
 
-const data = await loadDocuments(DOCS_DIR);
+// const data = await loadDocuments(DOCS_DIR);
 
-const chunkText = (text: string, size: number, overlap: number): string[] => {
-  return [];
+export const chunkText = (
+  text: string,
+  size: number,
+  overlap: number,
+): string[] => {
+  let start = 0;
+
+  let chunks: string[] = [];
+
+  if (overlap >= size) throw new Error("Overlap is bigger than chunks size");
+  while (text.length - start > size) {
+    chunks.push(text.slice(start, start + size));
+    start = start + size - overlap;
+  }
+  if (start < text.length) {
+    chunks.push(text.slice(start));
+  }
+  return chunks;
 };
 
-const chunkDocuments = (
+export const chunkDocuments = (
   docs: Doc[],
   size: number,
   overlap: number,
 ): Chunk[] => {
-  docs.map((el) => {
-    let chunks = chunkText(el.text, size, overlap);
-    console.log("Formatted chukns", chunks);
+  let dividedArray: Chunk[] = [];
+  docs.map((doc) => {
+    let chunks = chunkText(doc.text, size, overlap);
+    chunks.map((text, index) => {
+      dividedArray.push({
+        id: doc.source + `#${index}`,
+        source: doc.source,
+        text: text,
+      });
+    });
   });
 
-  return [];
+  return dividedArray;
 };
+// const chunkData = chunkDocuments(data, chunkSize, chunkOverlap);
 
-const chunkData = chunkDocuments(data, chunkSize, chunkOverlap);
+const writeInJSON = async () => {
+  const documentHeader = {
+    model: "Xenova/bge-small-en-v1.5",
+    chunkSize,
+    chunkOverlap,
+    createdAt: new Date().toISOString(),
+    totalChunks: chunkData.length,
+  };
 
-const now = new Date();
-const documentHeader = {
-  chunkSize,
-  chunkOverlap,
-  createdAt: new Date().toLocaleString(),
-  totalChunks: chunkDocuments.length,
+  const finalAppend = { ...documentHeader, chunks: chunkData };
+  const jsonString = JSON.stringify(finalAppend, null, 2);
+  const dataJSON = path.join(DATA_DIR, "chunks.json");
+  await writeFile(dataJSON, jsonString, "utf8");
 };
+await writeInJSON();
