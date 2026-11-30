@@ -5,3 +5,5 @@ export const DATA_DIR = path.join(import.meta.dirname, "..", "data");
 export const CHUNK_SIZE = 800;
 export const CHUNK_OVERLAP = 150;
 export const EMBEDDING_MODEL = "Xenova/bge-small-en-v1.5";
+export const QUERY_PREFIX =
+  "Represent this sentence for searching relevant passages: ";
