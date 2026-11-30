@@ -1,23 +1,8 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-type Chunk = {
-  id: string;
-  source: string;
-  text: string;
-};
+import type { Chunk, Doc } from "./types.ts";
 
-type Doc = {
-  source: string;
-  text: string;
-};
-
-const chunkSize = 800;
-const chunkOverlap = 150;
-
-const DOCS_DIR = path.join(import.meta.dirname, "..", "docs");
-const DATA_DIR = path.join(import.meta.dirname, "..", "data");
-await mkdir(DATA_DIR, { recursive: true });
 export const loadDocuments = async (folderPath: string) => {
   try {
     // 1. Get files in the folder
@@ -41,8 +26,6 @@ export const loadDocuments = async (folderPath: string) => {
     });
   }
 };
-
-// const data = await loadDocuments(DOCS_DIR);
 
 export const chunkText = (
   text: string,
@@ -83,20 +66,25 @@ export const chunkDocuments = (
 
   return dividedArray;
 };
-// const chunkData = chunkDocuments(data, chunkSize, chunkOverlap);
 
-const writeInJSON = async () => {
+export const saveChunks = async (
+  chunks: Chunk[],
+  folder: string,
+  chunkSize: number,
+  chunkOverlap: number,
+  model: string,
+) => {
+  await mkdir(folder, { recursive: true });
   const documentHeader = {
-    model: "Xenova/bge-small-en-v1.5",
+    model,
     chunkSize,
     chunkOverlap,
     createdAt: new Date().toISOString(),
-    totalChunks: chunkData.length,
+    totalChunks: chunks.length,
   };
 
-  const finalAppend = { ...documentHeader, chunks: chunkData };
+  const finalAppend = { ...documentHeader, chunks: chunks };
   const jsonString = JSON.stringify(finalAppend, null, 2);
-  const dataJSON = path.join(DATA_DIR, "chunks.json");
+  const dataJSON = path.join(folder, "chunks.json");
   await writeFile(dataJSON, jsonString, "utf8");
 };
-await writeInJSON();
