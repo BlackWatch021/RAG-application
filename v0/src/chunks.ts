@@ -85,6 +85,6 @@ export const saveChunks = async (
 
   const finalAppend = { ...documentHeader, chunks: chunks };
   const jsonString = JSON.stringify(finalAppend, null, 2);
-  const dataJSON = path.join(folder, "chunks.json");
+  const dataJSON = path.join(folder, "index.json");
   await writeFile(dataJSON, jsonString, "utf8");
 };
