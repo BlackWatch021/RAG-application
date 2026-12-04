@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 import type { Chunk, Doc } from "./types.ts";
@@ -65,26 +65,4 @@ export const chunkDocuments = (
   });
 
   return dividedArray;
-};
-
-export const saveChunks = async (
-  chunks: Chunk[],
-  folder: string,
-  chunkSize: number,
-  chunkOverlap: number,
-  model: string,
-) => {
-  await mkdir(folder, { recursive: true });
-  const documentHeader = {
-    model,
-    chunkSize,
-    chunkOverlap,
-    createdAt: new Date().toISOString(),
-    totalChunks: chunks.length,
-  };
-
-  const finalAppend = { ...documentHeader, chunks: chunks };
-  const jsonString = JSON.stringify(finalAppend, null, 2);
-  const dataJSON = path.join(folder, "index.json");
-  await writeFile(dataJSON, jsonString, "utf8");
 };
