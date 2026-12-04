@@ -18,5 +18,6 @@ export type VectorIndex = {
   chunkSize: number;
   chunkOverlap: number;
   createdAt: string;
+  totalChunks: number;
   chunks: IndexedChunk[];
 };
