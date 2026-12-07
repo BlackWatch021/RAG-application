@@ -1,7 +1,8 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenAI } from "@google/genai";
+import { LLM_MODEL } from "./config.ts";
 import type { SearchResult } from "./vectorStore.ts";
 
-const client = new Anthropic();
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const SYSTEM_PROMPT = `You are a support assistant for Quillbyte.
 Answer the question using ONLY the numbered context passages.
@@ -13,36 +14,23 @@ export const answerQuestion = async (
   question: string,
   results: SearchResult[],
 ): Promise<string> => {
-  let contextString = "";
-  let tempArr: string[] = [];
-  results.forEach((el, index) => {
-    tempArr[index] = `[${index + 1}] (${el.chunk.source})\n${el.chunk.text}`;
-  });
-  contextString = tempArr.join("\n\n");
-  // TODO 2: build the user message:
-  //   `Context:\n${context}\n\nQuestion: ${question}`
-  const userMessage = `Context:\n${contextString}\n\nQuestion:${question}`;
+  // Number the chunks [1], [2], [3] so the model can cite them
+  const context = results
+    .map((result, i) => `[${i + 1}] (${result.chunk.source})\n${result.chunk.text}`)
+    .join("\n\n");
+  const userMessage = `Context:\n${context}\n\nQuestion: ${question}`;
 
-  console.log({ contextString, userMessage });
-  // TODO 3: call Claude (this part is real code, use it as is):
-  const response = await client.beta.messages.create({
-    model: "claude-sonnet-5-5",
-    max_tokens: 2000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low" },
-    system: SYSTEM_PROMPT,
-    messages: [{ role: "user", content: userMessage }],
+  const response = await ai.models.generateContent({
+    model: LLM_MODEL,
+    contents: userMessage,
+    config: {
+      systemInstruction: SYSTEM_PROMPT,
+      maxOutputTokens: 1000,
+    },
   });
 
-  // TODO 4: if response.stop_reason === "refusal", return "Sorry, I can't answer that."
-  if (response.stop_reason === "refusal") {
+  if (!response.text) {
     return "Sorry, something is wrong with the model, can't answer it right now.";
   }
-
-  // TODO 5: get the text out (real code):
-  return response.content
-    .filter((block) => block.type === "text")
-    .map((block) => block.text)
-    .join("");
+  return response.text;
 };

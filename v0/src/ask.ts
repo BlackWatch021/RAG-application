@@ -11,8 +11,6 @@ if (question === "") {
   );
   process.exit(1);
 } else {
-  console.log({ question });
-
   const index = await loadIndex(INDEX_FILE);
   const questionVector = await embedQuery(question);
   const results = search(index, questionVector, 3);
@@ -20,8 +18,9 @@ if (question === "") {
   const answer = await answerQuestion(question, results);
   console.log("\nAnswer:\n" + answer);
 
-  // for (let i = 0; i < results.length; i++) {
-  //   console.log(`${results[i].score.toFixed(3)}  ${results[i].chunk.id}`);
-  //   console.log(results[i].chunk.text.slice(0, 150), "\n");
-  // }
+  // Show which chunk each [n] in the answer refers to
+  console.log("\nSources:");
+  results.forEach((result, i) => {
+    console.log(`[${i + 1}] ${result.chunk.id}  (score ${result.score.toFixed(3)})`);
+  });
 }
