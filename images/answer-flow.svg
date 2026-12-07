@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="14" fill="#ffffff"/>
+
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#1e3a8a">What happens when a user asks a question</text>
+  <text x="20" y="56" font-size="12" fill="#6b7280">npm run ask -- "Can I get a refund on my yearly plan?"</text>
+
+  <!-- index.json (built earlier by ingest) -->
+  <g text-anchor="middle" fill="#1f2937">
+    <rect x="530" y="20" width="220" height="62" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="640" y="45" font-size="14" font-weight="700">data/index.json</text>
+    <text x="640" y="66" font-size="11" fill="#4b5563">23 chunks: text + vector (made by ingest)</text>
+  </g>
+
+  <!-- ROW 1 -->
+  <g text-anchor="middle" fill="#1f2937">
+    <!-- 1 user -->
+    <rect x="30" y="130" width="180" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="120" y="160" font-size="15" font-weight="700">1. User asks</text>
+    <text x="120" y="186" font-size="12" fill="#374151">"Can I get a refund</text>
+    <text x="120" y="204" font-size="12" fill="#374151">on my yearly plan?"</text>
+
+    <!-- 2 embed -->
+    <rect x="290" y="130" width="180" height="110" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="380" y="160" font-size="15" font-weight="700">2. Embedding model</text>
+    <text x="380" y="184" font-size="12" fill="#4b5563">bge-small (on your PC)</text>
+    <text x="380" y="206" font-size="12" fill="#374151">question → 384 numbers</text>
+    <text x="380" y="226" font-size="11" fill="#6b7280">[0.02, -0.11, 0.08, …]</text>
+
+    <!-- 3 search -->
+    <rect x="550" y="130" width="180" height="110" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="640" y="160" font-size="15" font-weight="700">3. Search</text>
+    <text x="640" y="184" font-size="12" fill="#374151">dot product with</text>
+    <text x="640" y="202" font-size="12" fill="#374151">every chunk's vector</text>
+    <text x="640" y="224" font-size="11" fill="#6b7280">→ 23 scores</text>
+
+    <!-- 4 top 3 -->
+    <rect x="800" y="130" width="180" height="110" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="890" y="160" font-size="15" font-weight="700">4. Top 3 chunks</text>
+    <text x="890" y="184" font-size="11" fill="#374151">0.758 refund-policy.md#1</text>
+    <text x="890" y="202" font-size="11" fill="#374151">0.739 refund-policy.md#0</text>
+    <text x="890" y="220" font-size="11" fill="#374151">0.736 refund-policy.md#2</text>
+  </g>
+
+  <!-- ROW 2 -->
+  <g text-anchor="middle" fill="#1f2937">
+    <!-- 5 prompt -->
+    <rect x="800" y="340" width="180" height="110" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="890" y="370" font-size="15" font-weight="700">5. Build the prompt</text>
+    <text x="890" y="394" font-size="12" fill="#374151">rules ("only use context,</text>
+    <text x="890" y="412" font-size="12" fill="#374151">else say I don't know")</text>
+    <text x="890" y="432" font-size="12" fill="#374151">+ [1] [2] [3] + question</text>
+
+    <!-- 6 llm -->
+    <rect x="420" y="340" width="180" height="110" rx="10" fill="#fff4e5" stroke="#e8890c" stroke-width="2"/>
+    <text x="510" y="370" font-size="15" font-weight="700">6. LLM (Gemini)</text>
+    <text x="510" y="394" font-size="12" fill="#4b5563">in Google's cloud</text>
+    <text x="510" y="416" font-size="12" fill="#374151">reads the 3 chunks,</text>
+    <text x="510" y="434" font-size="12" fill="#374151">writes the answer</text>
+
+    <!-- 7 answer -->
+    <rect x="30" y="340" width="180" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="120" y="370" font-size="15" font-weight="700">7. Answer</text>
+    <text x="120" y="394" font-size="12" fill="#374151">"Yes, within 30 days</text>
+    <text x="120" y="412" font-size="12" fill="#374151">of purchase [2]. After</text>
+    <text x="120" y="430" font-size="12" fill="#374151">that, no refund [1]."</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#4b5563" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="212" y1="185" x2="286" y2="185"/>
+    <line x1="472" y1="185" x2="546" y2="185"/>
+    <line x1="732" y1="185" x2="796" y2="185"/>
+    <line x1="640" y1="84" x2="640" y2="126"/>
+    <line x1="890" y1="242" x2="890" y2="336"/>
+    <line x1="798" y1="395" x2="604" y2="395"/>
+    <line x1="418" y1="395" x2="214" y2="395"/>
+    <line x1="120" y1="338" x2="120" y2="244"/>
+  </g>
+
+  <!-- arrow labels -->
+  <g font-size="11" fill="#6b7280" text-anchor="middle">
+    <text x="249" y="176">question</text>
+    <text x="509" y="176">vector</text>
+    <text x="764" y="176">sort</text>
+    <text x="700" y="110">all chunk vectors</text>
+    <text x="945" y="285">chunk text</text>
+    <text x="945" y="300">(not vectors)</text>
+    <text x="700" y="386">prompt (over the internet)</text>
+    <text x="316" y="386">answer + [n] citations</text>
+    <text x="70" y="295">shown to</text>
+    <text x="70" y="310">the user</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#374151">
+    <rect x="30" y="500" width="16" height="16" rx="3" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="54" y="513">runs on your computer (free)</text>
+    <rect x="270" y="500" width="16" height="16" rx="3" fill="#fff4e5" stroke="#e8890c" stroke-width="2"/>
+    <text x="294" y="513">runs in the cloud (the only step that leaves your PC)</text>
+    <rect x="660" y="500" width="16" height="16" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="684" y="513">the user</text>
+  </g>
+</svg>
