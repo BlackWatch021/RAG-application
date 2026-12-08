@@ -1,0 +1,107 @@
+[
+  {
+    "question": "Can I get my money back if I paid for a whole year?",
+    "expectedSources": ["refund-policy.md"],
+    "mustContain": ["30 days"]
+  },
+  {
+    "question": "I paid monthly for the first time last week. Can I get a refund?",
+    "expectedSources": ["refund-policy.md"],
+    "mustContain": ["7 days"]
+  },
+  {
+    "question": "How long does it take for a refund to reach my bank account?",
+    "expectedSources": ["refund-policy.md"],
+    "mustContain": ["business days"]
+  },
+  {
+    "question": "I bought my subscription through the App Store. How do I get a refund?",
+    "expectedSources": ["refund-policy.md"],
+    "mustContain": ["Apple"]
+  },
+  {
+    "question": "How much does the Pro plan cost per year?",
+    "expectedSources": ["pricing.md"],
+    "mustContain": ["80"]
+  },
+  {
+    "question": "What is the minimum number of users for the Team plan?",
+    "expectedSources": ["pricing.md"],
+    "mustContain": ["3"]
+  },
+  {
+    "question": "Which payment methods do you accept?",
+    "expectedSources": ["pricing.md"],
+    "mustContain": ["PayPal", "UPI"]
+  },
+  {
+    "question": "Can I try Pro for free before paying?",
+    "expectedSources": ["pricing.md"],
+    "mustContain": ["14 days"]
+  },
+  {
+    "question": "Where is the Quillbyte headquarters?",
+    "expectedSources": ["about.md"],
+    "mustContain": ["Pune"]
+  },
+  {
+    "question": "When is live chat support available?",
+    "expectedSources": ["about.md"],
+    "mustContain": ["Monday", "Friday"]
+  },
+  {
+    "question": "How quickly will support reply if I am on the Team plan?",
+    "expectedSources": ["about.md"],
+    "mustContain": ["12 hours"]
+  },
+  {
+    "question": "Can I use Quillbyte without an internet connection?",
+    "expectedSources": ["faq.md"],
+    "mustContain": ["desktop"]
+  },
+  {
+    "question": "How can I move my notes over from Evernote?",
+    "expectedSources": ["faq.md"],
+    "mustContain": ["Import"]
+  },
+  {
+    "question": "What happens if I forget my vault password?",
+    "expectedSources": ["faq.md"],
+    "mustContain": ["recover"]
+  },
+  {
+    "question": "Is there a discount for students?",
+    "expectedSources": ["faq.md", "pricing.md"],
+    "mustContain": ["50%"]
+  },
+  {
+    "question": "How long until my data is gone after I delete my account?",
+    "expectedSources": ["terms-of-service.md"],
+    "mustContain": ["30 days"]
+  },
+  {
+    "question": "How old do I need to be to create an account?",
+    "expectedSources": ["terms-of-service.md"],
+    "mustContain": ["16"]
+  },
+  {
+    "question": "In which country are my notes stored?",
+    "expectedSources": ["terms-of-service.md"],
+    "mustContain": ["Germany"]
+  },
+  {
+    "question": "Is there a Chrome extension?",
+    "expectedSources": [],
+    "mustContain": ["I don't know"]
+  },
+  {
+    "question": "Who is the CEO of Quillbyte?",
+    "expectedSources": [],
+    "mustContain": ["I don't know"]
+  },
+  {
+    "question": "Does Quillbyte have a public API for developers?",
+    "expectedSources": [],
+    "mustContain": ["I don't know"]
+  }
+]
