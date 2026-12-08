@@ -5,6 +5,8 @@
 In one sentence: **before the AI answers a question, we find the relevant pieces of *our own* documents and hand them to it, so it answers from our information instead of guessing.**
 
 > 📒 This page gives the big picture. For deeper explanations of each step (chunking, embeddings, vectors…), see the [learning notes](notes/README.md).
+>
+> 🛠️ To see it built from scratch in TypeScript, with an evaluation, see [v0: RAG from scratch](v0/README.md).
 
 ---
 

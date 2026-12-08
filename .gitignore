@@ -22,3 +22,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Handoff notes for Claude (not part of the repo)
+HANDOFF-v1.md
