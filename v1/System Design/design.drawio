@@ -1,0 +1,221 @@
+<mxfile host="65bd71144e">
+    <diagram id="J-6rwCdBbmeI-iRdRxGt" name="Page-1">
+        <mxGraphModel dx="755" dy="522" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-1" parent="1" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="USER" vertex="1">
+                    <mxGeometry height="45" width="50" x="180" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-3" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelPerimeter=1;" value="API Gateway" vertex="1">
+                    <mxGeometry height="58" width="58" x="370" y="253.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-4" parent="1" style="whiteSpace=wrap;html=1;rotation=90;container=1;" value="" vertex="1">
+                    <mxGeometry height="310" width="340" x="580" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-23" edge="1" parent="rUSTYwLSEK-l42bxdZNm-4" source="rUSTYwLSEK-l42bxdZNm-5" style="edgeStyle=orthogonalEdgeStyle;html=1;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-7">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-5" parent="rUSTYwLSEK-l42bxdZNm-4" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="LB" vertex="1">
+                    <mxGeometry height="45" width="50" x="50" y="133" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-6" parent="rUSTYwLSEK-l42bxdZNm-4" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="S1" vertex="1">
+                    <mxGeometry height="45" width="50" x="220" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-7" parent="rUSTYwLSEK-l42bxdZNm-4" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="S2" vertex="1">
+                    <mxGeometry height="45" width="50" x="220" y="133" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-8" parent="rUSTYwLSEK-l42bxdZNm-4" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="S3" vertex="1">
+                    <mxGeometry height="45" width="50" x="220" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-22" edge="1" parent="rUSTYwLSEK-l42bxdZNm-4" source="rUSTYwLSEK-l42bxdZNm-5" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-6">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="75" y="43"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-24" edge="1" parent="rUSTYwLSEK-l42bxdZNm-4" source="rUSTYwLSEK-l42bxdZNm-5" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-8">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="75" y="263"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-9" parent="1" style="image;sketch=0;aspect=fixed;html=1;align=center;fontSize=12;image=img/lib/mscae/Cache_Redis_Product.svg;points=[[0.5,0,0],[0.5,1,0],[0,0.503,0],[1,0.501,0],[0.987,0.218,0],[0.987,0.785,0],[0.013,0.785,0],[0.013,0.218,0]];labelPerimeter=1;" value="Cache Recent messages" vertex="1">
+                    <mxGeometry height="53.55" width="63.75" x="1090" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-19" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-12" style="edgeStyle=orthogonalEdgeStyle;html=1;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-14">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1266" y="361"/>
+                            <mxPoint x="1266" y="383"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-12" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Master Write DB" vertex="1">
+                    <mxGeometry height="162.5" width="121.88" x="1061" y="273" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-13" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Read D&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="125" width="93.75" x="1350" y="135" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-14" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Read DB" vertex="1">
+                    <mxGeometry height="125" width="93.75" x="1350" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-15" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.machine_learning;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="78" width="78" x="1090" y="1210" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-16" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-1" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-3" value="User Uploads&lt;div&gt;Document&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-17" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-3" style="edgeStyle=none;html=1;entryX=0.464;entryY=0.999;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-18" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-4" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.008;entryY=0.543;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="rUSTYwLSEK-l42bxdZNm-12" value="Uploading to server&lt;div&gt;(write operation)&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="983" y="295"/>
+                            <mxPoint x="983" y="361.2"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-20" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-12" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-13" value="Async write">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1269" y="347"/>
+                            <mxPoint x="1269" y="198"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-21" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-12" style="edgeStyle=none;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-9" value="Async Cache write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-26" parent="1" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="USER" vertex="1">
+                    <mxGeometry height="45" width="50" x="180" y="785" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-27" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelPerimeter=1;" value="API Gateway" vertex="1">
+                    <mxGeometry height="58" width="58" x="370" y="778.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-28" parent="1" style="whiteSpace=wrap;html=1;rotation=90;container=1;" value="" vertex="1">
+                    <mxGeometry height="310" width="340" x="580" y="665" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-29" edge="1" parent="rUSTYwLSEK-l42bxdZNm-28" source="rUSTYwLSEK-l42bxdZNm-30" style="edgeStyle=orthogonalEdgeStyle;html=1;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-32">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-30" parent="rUSTYwLSEK-l42bxdZNm-28" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="LB" vertex="1">
+                    <mxGeometry height="45" width="50" x="50" y="133" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-31" parent="rUSTYwLSEK-l42bxdZNm-28" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="S1" vertex="1">
+                    <mxGeometry height="45" width="50" x="220" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-32" parent="rUSTYwLSEK-l42bxdZNm-28" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="S2" vertex="1">
+                    <mxGeometry height="45" width="50" x="220" y="133" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-33" parent="rUSTYwLSEK-l42bxdZNm-28" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.azure.computer;labelPerimeter=1;" value="S3" vertex="1">
+                    <mxGeometry height="45" width="50" x="220" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-34" edge="1" parent="rUSTYwLSEK-l42bxdZNm-28" source="rUSTYwLSEK-l42bxdZNm-30" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-31">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="75" y="43"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-35" edge="1" parent="rUSTYwLSEK-l42bxdZNm-28" source="rUSTYwLSEK-l42bxdZNm-30" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-33">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="75" y="263"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-36" parent="1" style="image;sketch=0;aspect=fixed;html=1;align=center;fontSize=12;image=img/lib/mscae/Cache_Redis_Product.svg;points=[[0.5,0,0],[0.5,1,0],[0,0.503,0],[1,0.501,0],[0.987,0.218,0],[0.987,0.785,0],[0.013,0.785,0],[0.013,0.218,0]];labelPerimeter=1;" value="Cache Recent messages" vertex="1">
+                    <mxGeometry height="53.55" width="63.75" x="1090" y="665" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-37" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-38" style="edgeStyle=orthogonalEdgeStyle;html=1;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-40">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1266" y="886"/>
+                            <mxPoint x="1266" y="908"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-38" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Master Write DB" vertex="1">
+                    <mxGeometry height="162.5" width="121.88" x="1061" y="798" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-39" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Read D&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="125" width="93.75" x="1350" y="660" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-40" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="Read DB" vertex="1">
+                    <mxGeometry height="125" width="93.75" x="1350" y="845" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-41" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-26" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-27" value="userAsks&lt;div&gt;Question&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-42" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-27" style="edgeStyle=none;html=1;entryX=0.464;entryY=0.999;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-28">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-43" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-28" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.008;entryY=0.543;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="rUSTYwLSEK-l42bxdZNm-38" value="Uploading to server&lt;div&gt;(write operation)&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="983" y="820"/>
+                            <mxPoint x="983" y="886.2"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-44" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-38" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-39" value="Async write">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1269" y="872"/>
+                            <mxPoint x="1269" y="723"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-45" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-38" style="edgeStyle=none;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-36" value="Async Cache write">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-46" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-28" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.503;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="rUSTYwLSEK-l42bxdZNm-36" value="Search DB&amp;nbsp;&lt;div&gt;(Based on question&amp;nbsp;&lt;/div&gt;&lt;div&gt;vector)&lt;/div&gt;">
+                    <mxGeometry relative="1" x="0.0002" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="972" y="820"/>
+                            <mxPoint x="972" y="691.9"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-48" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-36" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-39">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1121.9" y="640"/>
+                            <mxPoint x="1460" y="640"/>
+                            <mxPoint x="1460" y="722.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-49" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-36" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.995;entryY=0.562;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-40" value="Read From Replica&lt;div&gt;(Cache Miss)&lt;/div&gt;">
+                    <mxGeometry relative="1" x="-0.4715" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1121.9" y="640"/>
+                            <mxPoint x="1460" y="640"/>
+                            <mxPoint x="1460" y="915.3"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-50" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-28" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" target="rUSTYwLSEK-l42bxdZNm-15" value="Gemini API call">
+                    <mxGeometry relative="1" x="0.1224" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="750" y="1268.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rUSTYwLSEK-l42bxdZNm-51" edge="1" parent="1" source="rUSTYwLSEK-l42bxdZNm-15" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=1.003;entryY=0.375;entryDx=0;entryDy=0;entryPerimeter=0;libavoidRouting=1;" target="rUSTYwLSEK-l42bxdZNm-28" value="Gemini API call response for user">
+                    <mxGeometry relative="1" x="-0.2131" y="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="789" y="1249"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
