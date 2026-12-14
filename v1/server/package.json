@@ -1,0 +1,56 @@
+{
+  "name": "rag-server",
+  "version": "1.0.0",
+  "description": "v1 backend: Express + Supabase (Postgres + pgvector) + local embeddings + Gemini",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "sample:pdf": "tsx scripts/make-sample-pdf.ts",
+    "try:extract": "tsx scripts/try-extract.ts",
+    "try:chunk": "tsx scripts/try-chunk.ts",
+    "try:embed": "tsx scripts/try-embed.ts",
+    "try:ingest": "tsx scripts/try-ingest.ts",
+    "try:search": "tsx scripts/try-search.ts",
+    "try:rewrite": "tsx scripts/try-rewrite.ts",
+    "try:answer": "tsx scripts/try-answer.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "postgres": "^4.3.0",
+    "unpdf": "^3.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
