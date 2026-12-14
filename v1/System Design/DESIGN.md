@@ -686,10 +686,10 @@ Plain HTTP traffic isn't the bottleneck. The busiest minute would be about 500 m
 **Q12.3** Talk to Postgres with the plain `pg` library (raw SQL), or with an ORM? Why?
 
 **Your answer:**
-**Prisma**, because it's popular, typed, and handles migrations. That covers the normal reads and writes (users, spaces, documents, messages).
+**Drizzle** (decided 2026-12-11).
 
-**The catch:** Prisma doesn't support pgvector's `vector` type natively (the column shows up as `Unsupported("vector(384)")`). So inserting chunks and the vector search have to be **raw SQL** (`$executeRaw` / `$queryRaw`).
+- It's a typed ORM with migrations, like Prisma.
+- It supports pgvector natively: a `vector(384)` column type and a `cosineDistance` helper, so the vector search stays typed instead of being raw SQL.
+- Its queries read close to SQL, so you still see what the database is doing.
 
-**The alternative:** Drizzle supports `vector` columns and has a `cosineDistance` helper.
-
-**Still to decide:** Prisma + raw SQL for vectors, or Drizzle.
+Prisma was considered, but it doesn't support the `vector` type natively (`Unsupported("vector(384)")`), so chunk inserts and the search would have to be raw SQL.

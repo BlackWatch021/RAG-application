@@ -25,3 +25,6 @@ Thumbs.db
 
 # Handoff notes for Claude (not part of the repo)
 HANDOFF-v1.md
+
+# curl login cookies (v1/server README)
+cookies.txt
