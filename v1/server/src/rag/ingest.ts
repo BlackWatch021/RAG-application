@@ -1,10 +1,7 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// YOUR TASK 3 (≈1 h): the ingest pipeline for one document
-// Test it: npm run try:ingest -- <documentId>
-// ─────────────────────────────────────────────────────────────────────────────
+// The ingest pipeline for one document:
 // file → pages → chunks → vectors → rows in the chunks table.
-// The worker (Claude, milestone 6) calls this for each pending document and handles
-// the statuses (processing → ready / failed), retries and SSE events. This function
+// The worker (src/worker.ts) calls this for each pending document and handles the
+// statuses (processing → ready / failed), retries and SSE events. This function
 // only does the work, and throws if something goes wrong.
 import { and, count, eq, ne } from "drizzle-orm";
 import { MAX_CHUNKS_PER_USER } from "../config.ts";
@@ -16,39 +13,44 @@ import { embedPassages } from "./embed.ts";
 import { extractPages } from "./extract.ts";
 import { IngestError } from "./types.ts";
 
+const INSERT_GROUP_SIZE = 100; // rows per INSERT: one query with 1,000 vectors is very large
+
 export async function ingestDocument(documentId: string): Promise<{ chunkCount: number }> {
-  // ── Done for you: load the document row, download its file, extract the pages ──
   const [document] = await db.select().from(documents).where(eq(documents.id, documentId));
   if (!document) throw new Error(`Document ${documentId} not found`);
 
   const file = await downloadFile(document.storagePath);
   const pages = await extractPages(file, document.sourceType);
 
-  // TODO 1: chunk the pages with chunkPages(pages). Call the result `drafts`.
+  const drafts = chunkPages(pages);
+  if (drafts.length === 0) throw new IngestError("No text was found in this document.");
+  await assertChunkBudget(document.userId, document.id, drafts.length);
 
-  // ── Done for you: the per-user chunk limit (DESIGN.md Q9.3). Uncomment after TODO 1.
-  // await assertChunkBudget(document.userId, document.id, drafts.length);
+  const vectors = await embedPassages(drafts.map((d) => d.text));
 
-  // TODO 2: embed all the chunk texts with embedPassages(drafts.map(...)).
-  //         You get one vector per chunk, in the same order as drafts.
+  // All or nothing: if any insert fails, the old chunks stay and nothing half-done is saved
+  await db.transaction(async (tx) => {
+    // Re-running after a crash replaces the chunks instead of duplicating them
+    await tx.delete(chunks).where(eq(chunks.documentId, document.id));
 
-  // TODO 3: save the chunks in ONE transaction:  await db.transaction(async (tx) => { … })
-  //   a) Delete this document's old chunks first:
-  //        tx.delete(chunks).where(eq(chunks.documentId, document.id))
-  //      This makes ingest safe to run again after a crash: no duplicate chunks.
-  //   b) Insert one row per chunk:
-  //        { documentId: document.id, spaceId: document.spaceId,
-  //          chunkIndex, page, text, embedding: vectors[i] }
-  //      Insert in groups of about 100 rows (tx.insert(chunks).values(group)):
-  //      one INSERT with 1,000 vectors of 384 numbers is a very large query.
-  //   If anything fails inside the transaction, NOTHING is saved (all or nothing).
+    const rows = drafts.map((draft, i) => ({
+      documentId: document.id,
+      spaceId: document.spaceId,
+      chunkIndex: draft.chunkIndex,
+      page: draft.page,
+      text: draft.text,
+      embedding: vectors[i],
+    }));
 
-  // TODO 4: return { chunkCount: drafts.length }.
+    for (let i = 0; i < rows.length; i += INSERT_GROUP_SIZE) {
+      await tx.insert(chunks).values(rows.slice(i, i + INSERT_GROUP_SIZE));
+    }
+  });
 
-  throw new Error("TODO: ingestDocument (src/rag/ingest.ts, task 3)");
+  return { chunkCount: drafts.length };
 }
 
-/** Done for you: throws if these chunks would take the user over MAX_CHUNKS_PER_USER. */
+/** Throws if these chunks would take the user over MAX_CHUNKS_PER_USER (DESIGN.md Q9.3). */
 async function assertChunkBudget(userId: string, documentId: string, newChunks: number) {
   // Chunks the user already has in their OTHER documents
   const [{ existing }] = await db
