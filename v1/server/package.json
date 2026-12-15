@@ -20,7 +20,8 @@
     "try:ingest": "tsx scripts/try-ingest.ts",
     "try:search": "tsx scripts/try-search.ts",
     "try:rewrite": "tsx scripts/try-rewrite.ts",
-    "try:answer": "tsx scripts/try-answer.ts"
+    "try:answer": "tsx scripts/try-answer.ts",
+    "try:backup": "tsx scripts/try-backup-key.ts"
   },
   "keywords": [],
   "author": "",
