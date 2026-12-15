@@ -20,9 +20,33 @@ export const HISTORY_TURNS = 2; // past Q&A pairs sent with a new question
 
 // ── LLMs (Gemini API) ───────────────────────────────────────────────────────
 export const ANSWER_MODEL = "gemini-3.5-flash-lite"; // writes the answers
-// Rewrites follow-up questions. TODO: check the exact Gemma id in AI Studio's model list.
+// Rewrites follow-up questions (id checked against the API model list on 2026-12-14)
 export const REWRITE_MODEL = "gemma-4-31b-it";
 export const ANSWER_MAX_OUTPUT_TOKENS = 1000;
+// When Flash Lite's quota runs out, Gemma answers with a smaller ("lean") prompt,
+// because Gemma allows only 16K tokens per minute (DESIGN.md Q9.2)
+export const FALLBACK_ANSWER_MODEL = REWRITE_MODEL;
+// Who rewrites follow-up questions, tried in this order. Both Gemmas have their own free
+// quota. Flash Lite is deliberately NOT here: its 500 calls/day are kept for answers.
+// If both fail, the search uses the previous question + the new one (no LLM call).
+// timeoutMs: how long to wait for a reply before moving on to the next model.
+export const REWRITE_CHAIN = [
+  { model: REWRITE_MODEL, timeoutMs: 15_000 },
+  { model: "gemma-4-26b-a4b-it", timeoutMs: 15_000 }, // the second Gemma (id checked 2026-12-15)
+] as const;
+// After a model fails, skip it for a while instead of waiting for it on every follow-up
+export const REWRITE_COOLDOWN_MS = 2 * 60_000;
+export const ANSWER_TIMEOUT_MS = 45_000; // whole streamed answer, including waiting for the first word
+export const LEAN_HISTORY_TURNS = 1;
+export const LEAN_TOP_K = 3;
+export const LLM_RETRY_DELAYS_MS = [2_000, 4_000, 8_000]; // backoff on "too many requests"
+export const MAX_QUESTION_CHARS = 2_000;
+
+// ── Background worker (DESIGN.md Q5, Q10.2) ─────────────────────────────────
+export const WORKER_POLL_MS = 10_000; // also checks the queue on a timer, as a safety net
+export const MAX_INGEST_ATTEMPTS = 3;
+export const RETRY_AFTER_SECONDS = 30; // wait before retrying a document that failed
+export const SSE_KEEPALIVE_MS = 25_000;
 
 // ── Limits (DESIGN.md Q9) ───────────────────────────────────────────────────
 export const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
