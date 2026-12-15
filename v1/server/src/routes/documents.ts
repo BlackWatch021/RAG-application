@@ -10,7 +10,10 @@ import { documentEvents, documents } from "../db/schema.ts";
 import { HttpError } from "../lib/errors.ts";
 import { getOwnedDocument, getOwnedSpace } from "../lib/ownership.ts";
 import { createDownloadUrl, deleteFiles, uploadFile } from "../lib/storage.ts";
+import { startSse } from "../lib/sse.ts";
+import { onStatus, publishStatus } from "../events.ts";
 import { countPdfPages } from "../rag/extract.ts";
+import { wakeWorker } from "../worker.ts";
 
 export const documentsRouter = Router();
 documentsRouter.use(["/spaces/:spaceId/documents", "/documents"], requireAuth);
@@ -121,9 +124,34 @@ documentsRouter.post("/spaces/:spaceId/documents", upload.single("file"), async 
     throw err;
   }
 
-  // TODO (milestone 6, Claude): wake up the worker here, so processing starts now.
+  publishStatus({ documentId, spaceId: space.id, status: "pending" });
+  wakeWorker(); // start processing now instead of waiting for the next timer check
 
   res.status(202).json({ documentId, status: "pending" });
+});
+
+/**
+ * Live status updates for a space's documents (DESIGN.md Q5.3), over SSE.
+ * Open it with: new EventSource(url, { withCredentials: true })
+ *   event: snapshot  { documents: [...] }   the current state, sent first (handles refresh/reconnect)
+ *   event: status    { documentId, status, error }   each change as it happens
+ */
+documentsRouter.get("/spaces/:spaceId/documents/events", async (req, res) => {
+  const space = await getOwnedSpace(req.params.spaceId, userIdOf(req));
+  const stream = startSse(res);
+
+  // Listen first, then read the snapshot, so no change can slip in between unnoticed
+  const stopListening = onStatus((event) => {
+    if (event.spaceId === space.id) stream.send("status", event);
+  });
+  res.on("close", stopListening);
+
+  const current = await db
+    .select(documentFields)
+    .from(documents)
+    .where(eq(documents.spaceId, space.id))
+    .orderBy(desc(documents.createdAt));
+  stream.send("snapshot", { documents: current });
 });
 
 /** One document's current status (also the fallback when the SSE stream isn't open). */
@@ -147,6 +175,7 @@ documentsRouter.delete("/documents/:documentId", async (req, res) => {
   await db
     .delete(documents)
     .where(and(eq(documents.id, document.id), eq(documents.userId, userId)));
+  // Deleting a document doesn't delete chats that cited it: messages keep a copy of their sources
 
   await deleteFiles([document.storagePath]).catch((err) =>
     console.error(`Could not delete file of document ${document.id}:`, err),

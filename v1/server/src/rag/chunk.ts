@@ -1,7 +1,4 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// YOUR TASK 2 (≈1 h): chunking that remembers page numbers
-// Test it: npm run try:chunk
-// ─────────────────────────────────────────────────────────────────────────────
+// Chunking that remembers page numbers.
 // v0 chunked a whole file. Here each PAGE is chunked on its own, so every chunk
 // belongs to exactly one page, which the citation "health.pdf, p. 12" needs.
 // Trade-off: a sentence that runs across a page break is split between two
@@ -9,20 +6,32 @@
 import { CHUNK_OVERLAP, CHUNK_SIZE } from "../config.ts";
 import type { ChunkDraft, PageText } from "./types.ts";
 
-/** Fixed-size chunks with overlap. Same as v0. */
+/** Fixed-size chunks with overlap (same as v0). */
 export function chunkText(text: string, size = CHUNK_SIZE, overlap = CHUNK_OVERLAP): string[] {
-  // TODO 1: copy your chunkText from v0/src/chunks.ts. It already works.
-  throw new Error("TODO: chunkText (src/rag/chunk.ts, task 2)");
+  if (overlap >= size) throw new Error("Overlap must be smaller than the chunk size");
+
+  const pieces: string[] = [];
+  let start = 0;
+  while (text.length - start > size) {
+    pieces.push(text.slice(start, start + size));
+    start += size - overlap;
+  }
+  if (start < text.length) pieces.push(text.slice(start));
+  return pieces;
 }
 
-/** Chunks every page, keeping each chunk's page number. */
+/** Chunks every page, keeping each chunk's page number. chunkIndex counts across the whole document. */
 export function chunkPages(pages: PageText[]): ChunkDraft[] {
-  // TODO 2: make the result array, and a counter chunkIndex = 0.
-  //         The counter keeps counting ACROSS pages: 0, 1, 2 … for the whole document
-  //         (page 1 → 0–4, page 2 → 5–9, …), not starting from 0 on each page.
-  // TODO 3: for each page, run chunkText(page.text), and for each piece push
-  //         { chunkIndex, page: page.page, text: piece }, then add 1 to the counter.
-  // TODO 4: skip pieces that are only whitespace (piece.trim() === "").
-  // TODO 5: return the result.
-  throw new Error("TODO: chunkPages (src/rag/chunk.ts, task 2)");
+  const drafts: ChunkDraft[] = [];
+  let chunkIndex = 0;
+
+  for (const page of pages) {
+    for (const piece of chunkText(page.text)) {
+      if (piece.trim() === "") continue;
+      drafts.push({ chunkIndex, page: page.page, text: piece });
+      chunkIndex++;
+    }
+  }
+
+  return drafts;
 }

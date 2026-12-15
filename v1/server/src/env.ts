@@ -13,6 +13,8 @@ const EnvSchema = z.object({
   STORAGE_BUCKET: z.string().default("documents"),
   JWT_SECRET: z.string().min(32, "use at least 32 random characters"),
   GEMINI_API_KEY: z.string().min(1),
+  // Optional second key: used only when the main key's Flash Lite limit is reached (HTTP 429)
+  GEMINI_API_KEY_BACKUP: z.string().default(""),
 });
 
 const parsed = EnvSchema.safeParse(process.env);
