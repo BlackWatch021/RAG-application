@@ -91,15 +91,20 @@ export function citedSources(answer: string, chunks: RetrievedChunk[]): Source[]
   }
 
   // If the model forgot to cite, show everything it was given rather than nothing
-  const used = cited.size > 0 ? chunks.filter((_, i) => cited.has(i)) : chunks;
+  const anyCited = [...cited].some((i) => i >= 0 && i < chunks.length);
 
-  const seen = new Set<string>();
-  const sources: Source[] = [];
-  for (const chunk of used) {
+  // One source per file + page. Two chunks can share a page, so a source can have
+  // several [n] numbers pointing at it: refs collects them, for the UI's hover labels.
+  const byKey = new Map<string, Source>();
+  chunks.forEach((chunk, i) => {
+    if (anyCited && !cited.has(i)) return;
     const key = `${chunk.fileName}#${chunk.page}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    sources.push({ fileName: chunk.fileName, page: chunk.page });
-  }
-  return sources;
+    let source = byKey.get(key);
+    if (!source) {
+      source = { fileName: chunk.fileName, page: chunk.page, ...(anyCited ? { refs: [] } : {}) };
+      byKey.set(key, source);
+    }
+    if (anyCited) source.refs!.push(i + 1);
+  });
+  return [...byKey.values()];
 }

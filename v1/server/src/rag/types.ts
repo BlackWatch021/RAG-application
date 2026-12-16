@@ -24,7 +24,11 @@ export type RetrievedChunk = {
 export type HistoryTurn = { question: string; answer: string };
 
 /** A citation shown under an answer and saved with the message. */
-export type Source = { fileName: string; page: number | null };
+export type Source = {
+  fileName: string;
+  page: number | null;
+  refs?: number[]; // the [n] markers in the answer that point here, e.g. [1, 3]
+};
 
 /** Everything the answer prompt needs. */
 export type AnswerInput = {

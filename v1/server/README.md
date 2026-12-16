@@ -23,8 +23,9 @@ src/
 ├── events.ts           status-change notice board (worker → SSE)
 ├── db/                 schema.ts (6 tables) + client.ts (connection)
 ├── auth/               JWT cookie + requireAuth middleware
-├── lib/                errors, Storage, ownership checks, SSE helper
-├── chat/fallback.ts    Flash Lite → Gemma fallback, retry with backoff
+├── lib/                errors, Storage, ownership checks, SSE helper,
+│                       add-document (store + queue), sample-space (for new accounts)
+├── chat/               fallback.ts (Flash Lite → backup key → Gemma), daily-limit.ts
 ├── routes/             auth, spaces, documents, chat
 └── rag/
     ├── extract.ts      PDF / text → pages (unpdf)
@@ -84,9 +85,9 @@ samples/                sample-health-policy.pdf (fictional, 3 pages)
 
 | Method | Path | What it does |
 |---|---|---|
-| POST | /auth/signup | Create an account `{ email, password, username?, firstName?, lastName? }` |
+| POST | /auth/signup | Create an account `{ email, password, username?, firstName?, lastName? }`. Also creates a "Sample: Health insurance" space with the fictional policy, so new users can ask questions right away |
 | POST | /auth/login, /auth/logout | Log in / out (httpOnly cookie) |
-| GET | /me | The logged-in user |
+| GET | /me | The logged-in user, plus `messagesLeftToday` |
 | GET, POST | /spaces | List / create `{ name, type: insurance \| manual \| general, instructions? }` |
 | GET, PATCH, DELETE | /spaces/:spaceId | One space (DELETE also removes its files) |
 | GET | /spaces/:spaceId/documents | List with status |
@@ -95,9 +96,9 @@ samples/                sample-health-policy.pdf (fictional, 3 pages)
 | GET, DELETE | /documents/:documentId | One document's status / delete it, its chunks and file |
 | GET | /documents/:documentId/file | A temporary download link |
 | GET | /spaces/:spaceId/messages | Chat history, oldest first |
-| POST | /spaces/:spaceId/chat | Ask `{ question }`. **SSE** reply: `meta`, `token`…, `sources`, `done` (or `error`) |
+| POST | /spaces/:spaceId/chat | Ask `{ question }`. **SSE** reply: `meta`, `token`…, `sources`, `done` (or `error`). Each source is `{ fileName, page, refs }`: `refs` lists the `[n]` markers that point to it |
 
-The browser's `EventSource` only does GET. So `/documents/events` can use it (`new EventSource(url, { withCredentials: true })`), but the chat (a POST) is read with `fetch()` and a stream reader.
+The browser's `EventSource` only does GET. So `/documents/events` can use it, but the chat (a POST) is read with `fetch()` and a stream reader. The frontend (`v1/client`) calls all of these through its own `/api/*` path, which Next.js forwards here, so the browser sees one site and the cookie stays first-party.
 
 ## Trying it with curl
 

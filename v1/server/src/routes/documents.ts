@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { and, count, desc, eq } from "drizzle-orm";
 import { Router } from "express";
 import multer from "multer";
@@ -6,14 +5,14 @@ import { z } from "zod";
 import { requireAuth, userIdOf } from "../auth/middleware.ts";
 import { MAX_DOCUMENTS_PER_USER, MAX_FILE_BYTES, MAX_PAGES, MAX_TEXT_CHARS } from "../config.ts";
 import { db } from "../db/client.ts";
-import { documentEvents, documents } from "../db/schema.ts";
+import { documents } from "../db/schema.ts";
 import { HttpError } from "../lib/errors.ts";
 import { getOwnedDocument, getOwnedSpace } from "../lib/ownership.ts";
-import { createDownloadUrl, deleteFiles, uploadFile } from "../lib/storage.ts";
+import { addDocument, type NewDocument } from "../lib/add-document.ts";
+import { createDownloadUrl, deleteFiles } from "../lib/storage.ts";
 import { startSse } from "../lib/sse.ts";
-import { onStatus, publishStatus } from "../events.ts";
+import { onStatus } from "../events.ts";
 import { countPdfPages } from "../rag/extract.ts";
-import { wakeWorker } from "../worker.ts";
 
 export const documentsRouter = Router();
 documentsRouter.use(["/spaces/:spaceId/documents", "/documents"], requireAuth);
@@ -69,8 +68,7 @@ documentsRouter.post("/spaces/:spaceId/documents", upload.single("file"), async 
     throw new HttpError(409, `Document limit reached (${MAX_DOCUMENTS_PER_USER} per user). Delete one first.`);
   }
 
-  const documentId = randomUUID();
-  let file: { name: string; sourceType: "pdf" | "text"; body: Buffer; contentType: string; pageCount: number | null };
+  let file: Omit<NewDocument, "userId" | "spaceId">;
 
   if (req.file) {
     // Check the real content, not just the name: every PDF starts with "%PDF-"
@@ -100,33 +98,7 @@ documentsRouter.post("/spaces/:spaceId/documents", upload.single("file"), async 
     };
   }
 
-  const extension = file.sourceType === "pdf" ? "pdf" : "txt";
-  const storagePath = `${userId}/${space.id}/${documentId}.${extension}`;
-  await uploadFile(storagePath, file.body, file.contentType);
-
-  try {
-    await db.transaction(async (tx) => {
-      await tx.insert(documents).values({
-        id: documentId,
-        spaceId: space.id,
-        userId,
-        fileName: file.name,
-        sourceType: file.sourceType,
-        storagePath,
-        pageCount: file.pageCount,
-        status: "pending",
-      });
-      await tx.insert(documentEvents).values({ documentId, status: "pending" });
-    });
-  } catch (err) {
-    // Don't leave an orphan file in Storage if the database insert failed
-    await deleteFiles([storagePath]).catch(() => {});
-    throw err;
-  }
-
-  publishStatus({ documentId, spaceId: space.id, status: "pending" });
-  wakeWorker(); // start processing now instead of waiting for the next timer check
-
+  const documentId = await addDocument({ ...file, userId, spaceId: space.id });
   res.status(202).json({ documentId, status: "pending" });
 });
 
