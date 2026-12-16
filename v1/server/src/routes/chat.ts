@@ -4,10 +4,11 @@
 //   event: sources  [{ fileName, page }]
 //   event: done     { messageId }
 //   event: error    { error }                    only if something fails mid-answer
-import { and, asc, count, desc, eq, gte, sql } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { Router } from "express";
 import { z } from "zod";
 import { requireAuth, userIdOf } from "../auth/middleware.ts";
+import { messagesLeftToday } from "../chat/daily-limit.ts";
 import { answerWithFallback, isRateLimited } from "../chat/fallback.ts";
 import { DAILY_MESSAGE_LIMIT, HISTORY_TURNS, MAX_QUESTION_CHARS } from "../config.ts";
 import { db } from "../db/client.ts";
@@ -53,12 +54,8 @@ chatRouter.post("/spaces/:spaceId/chat", async (req, res) => {
   const { question } = ChatBody.parse(req.body);
 
   // ── Checks that can still answer with a normal JSON error (before streaming starts) ──
-  // Daily limit per user (Q9.1), counted from the messages table since midnight UTC
-  const [{ today }] = await db
-    .select({ today: count() })
-    .from(messages)
-    .where(and(eq(messages.userId, userId), gte(messages.createdAt, sql`date_trunc('day', now())`)));
-  if (today >= DAILY_MESSAGE_LIMIT) {
+  // Daily limit per user (Q9.1)
+  if ((await messagesLeftToday(userId)) === 0) {
     throw new HttpError(429, `You've used today's ${DAILY_MESSAGE_LIMIT} questions. Try again tomorrow.`);
   }
 

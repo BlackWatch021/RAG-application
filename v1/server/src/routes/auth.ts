@@ -4,10 +4,12 @@ import { Router } from "express";
 import { z } from "zod";
 import { requireAuth, userIdOf } from "../auth/middleware.ts";
 import { clearAuthCookie, setAuthCookie } from "../auth/tokens.ts";
+import { messagesLeftToday } from "../chat/daily-limit.ts";
 import { BCRYPT_ROUNDS } from "../config.ts";
 import { db } from "../db/client.ts";
 import { users, type User } from "../db/schema.ts";
 import { HttpError } from "../lib/errors.ts";
+import { createSampleSpace } from "../lib/sample-space.ts";
 
 export const authRouter = Router();
 
@@ -44,6 +46,9 @@ authRouter.post("/auth/signup", async (req, res) => {
     })
     .returning();
 
+  // A ready sample space to try right away. If it fails, the account still works.
+  await createSampleSpace(user.id).catch((err) => console.error("Could not create the sample space:", err));
+
   setAuthCookie(res, user.id);
   res.status(201).json({ user: publicUser(user) });
 });
@@ -68,5 +73,5 @@ authRouter.post("/auth/logout", (_req, res) => {
 authRouter.get("/me", requireAuth, async (req, res) => {
   const [user] = await db.select().from(users).where(eq(users.id, userIdOf(req)));
   if (!user) throw new HttpError(401, "Please log in.");
-  res.json({ user: publicUser(user) });
+  res.json({ user: { ...publicUser(user), messagesLeftToday: await messagesLeftToday(user.id) } });
 });
