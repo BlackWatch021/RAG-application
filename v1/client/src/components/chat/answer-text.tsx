@@ -58,7 +58,7 @@ export function AnswerText({ text, sources, streaming }: { text: string; sources
 
   return (
     <div>
-      <div className="text-[15px] leading-relaxed">
+      <div className="text-[14px] leading-relaxed">
         <ReactMarkdown components={components}>{linkCitations(text)}</ReactMarkdown>
         {streaming && <span className="bg-primary/60 ml-0.5 inline-block h-4 w-1.5 animate-pulse align-middle" />}
       </div>

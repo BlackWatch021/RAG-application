@@ -1,7 +1,7 @@
 "use client";
 // The thin bar at the top of every logged-in page: app name (or a back link), an optional
 // middle part (e.g. the space name), and the user menu on the right.
-import { LogOut, Monitor, Moon, Sun } from "lucide-react";
+import { Check, LogOut, Monitor, Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAccent } from "@/hooks/use-accent";
 import { displayName, useLogout, useMe } from "@/hooks/use-me";
+import { ACCENTS } from "@/lib/accents";
 import { APP_NAME } from "@/lib/site";
 
 export function AppHeader({ children }: { children?: React.ReactNode }) {
@@ -36,6 +38,7 @@ function UserMenu() {
   const { data: user } = useMe();
   const logout = useLogout();
   const { theme, setTheme } = useTheme();
+  const { accent, setAccent } = useAccent();
   if (!user) return <div className="size-8" />;
 
   const name = displayName(user);
@@ -66,6 +69,28 @@ function UserMenu() {
             <Moon className="size-4" /> Dark
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">Colour</DropdownMenuLabel>
+        <div role="radiogroup" aria-label="Colour" className="flex gap-1.5 px-2 pb-2">
+          {ACCENTS.map((a) => (
+            <DropdownMenuItem
+              key={a.id}
+              role="radio"
+              aria-checked={accent === a.id}
+              aria-label={a.label}
+              title={a.label}
+              // preventDefault keeps the menu open, so colours can be compared
+              onSelect={(e) => {
+                e.preventDefault();
+                setAccent(a.id);
+              }}
+              className="ring-offset-popover focus:ring-ring/60 flex size-7 items-center justify-center rounded-full p-0 focus:ring-2 focus:ring-offset-2"
+              style={{ backgroundColor: a.swatch }}
+            >
+              {accent === a.id && <Check className="size-3.5 text-white" />}
+            </DropdownMenuItem>
+          ))}
+        </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => logout.mutate()}>
           <LogOut className="size-4" /> Log out

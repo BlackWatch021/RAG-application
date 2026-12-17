@@ -47,7 +47,7 @@ export function Composer({ onSend, onStop, busy, disabled, placeholder }: Props)
         disabled={disabled}
         aria-label="Your question"
         rows={1}
-        className="max-h-40 min-h-10 resize-none border-0 bg-transparent pr-12 text-[15px] shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="max-h-40 min-h-10 resize-none border-0 bg-transparent pr-12 text-[14px] shadow-none focus-visible:ring-0 dark:bg-transparent"
       />
       <div className="absolute right-2 bottom-2">
         {busy ? (

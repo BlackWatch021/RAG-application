@@ -40,29 +40,37 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ── Calm palette: warm off-white, soft charcoal text, one muted sage/teal accent ──
-   oklch(lightness chroma hue): low chroma = soft, muted colours. */
+/* ── Calm palette: soft tinted off-white, soft charcoal text, one muted accent ──
+   oklch(lightness chroma hue): low chroma = soft, muted colours.
+   Every colour is built from three knobs, so a palette only has to change them:
+     --hue   the palette's colour (170 = sage)
+     --tint  how strongly the background, panels and borders pick up that colour
+     --vivid how colourful buttons and links are */
 :root {
-  --background: oklch(0.985 0.005 85);   /* warm off-white, not pure white */
-  --foreground: oklch(0.29 0.012 70);    /* soft charcoal, not pure black */
-  --card: oklch(0.995 0.003 85);
+  --hue: 170;
+  --tint: 1;
+  --vivid: 0.06;
+
+  --background: oklch(0.982 calc(0.011 * var(--tint)) var(--hue));   /* tinted off-white, not pure white */
+  --foreground: oklch(0.29 calc(0.012 * var(--tint)) var(--hue));    /* soft charcoal, not pure black */
+  --card: oklch(0.993 calc(0.005 * var(--tint)) var(--hue));
   --card-foreground: var(--foreground);
-  --popover: oklch(0.995 0.003 85);
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.52 0.06 170);       /* the one accent: muted sage/teal */
-  --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: oklch(0.955 0.008 85);
+  --primary: oklch(0.52 var(--vivid) var(--hue));                   /* the one accent */
+  --primary-foreground: oklch(0.985 0.005 var(--hue));
+  --secondary: oklch(0.955 calc(0.014 * var(--tint)) var(--hue));
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.96 0.007 85);
-  --muted-foreground: oklch(0.5 0.012 70);
-  --accent: oklch(0.945 0.018 170);      /* pale sage, for hover backgrounds */
-  --accent-foreground: oklch(0.32 0.04 170);
-  --destructive: oklch(0.57 0.13 25);    /* muted red */
-  --border: oklch(0.91 0.008 85);
-  --input: oklch(0.89 0.008 85);
-  --ring: oklch(0.65 0.06 170);
+  --muted: oklch(0.96 calc(0.012 * var(--tint)) var(--hue));
+  --muted-foreground: oklch(0.5 calc(0.014 * var(--tint)) var(--hue));
+  --accent: oklch(0.94 calc(0.024 * var(--tint)) var(--hue));       /* pale tint, for hover backgrounds */
+  --accent-foreground: oklch(0.32 calc(0.045 * var(--tint)) var(--hue));
+  --destructive: oklch(0.57 0.13 25);                                /* muted red */
+  --border: oklch(0.91 calc(0.014 * var(--tint)) var(--hue));
+  --input: oklch(0.89 calc(0.014 * var(--tint)) var(--hue));
+  --ring: oklch(0.65 var(--vivid) var(--hue));
   --radius: 0.75rem;
-  /* Status colours (muted): ready, processing, failed */
+  /* Status colours (muted, same in every palette): ready, processing, failed */
   --success: oklch(0.55 0.08 155);
   --success-soft: oklch(0.95 0.025 155);
   --warning: oklch(0.6 0.1 70);
@@ -71,30 +79,35 @@
 }
 
 .dark {
-  --background: oklch(0.2 0.008 70);     /* warm dark grey, not black */
-  --foreground: oklch(0.9 0.008 85);
-  --card: oklch(0.225 0.008 70);
-  --card-foreground: var(--foreground);
-  --popover: oklch(0.235 0.008 70);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.72 0.07 170);
-  --primary-foreground: oklch(0.2 0.02 170);
-  --secondary: oklch(0.265 0.008 70);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.255 0.008 70);
-  --muted-foreground: oklch(0.68 0.01 80);
-  --accent: oklch(0.28 0.025 170);
-  --accent-foreground: oklch(0.88 0.03 170);
+  --background: oklch(0.2 calc(0.012 * var(--tint)) var(--hue));     /* tinted dark grey, not black */
+  --foreground: oklch(0.9 calc(0.008 * var(--tint)) var(--hue));
+  --card: oklch(0.225 calc(0.013 * var(--tint)) var(--hue));
+  --popover: oklch(0.235 calc(0.013 * var(--tint)) var(--hue));
+  --primary: oklch(0.72 calc(var(--vivid) + 0.01) var(--hue));
+  --primary-foreground: oklch(0.2 0.02 var(--hue));
+  --secondary: oklch(0.265 calc(0.014 * var(--tint)) var(--hue));
+  --muted: oklch(0.255 calc(0.013 * var(--tint)) var(--hue));
+  --muted-foreground: oklch(0.68 calc(0.014 * var(--tint)) var(--hue));
+  --accent: oklch(0.28 calc(0.026 * var(--tint)) var(--hue));
+  --accent-foreground: oklch(0.88 calc(0.03 * var(--tint)) var(--hue));
   --destructive: oklch(0.68 0.13 25);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.6 0.06 170);
+  --ring: oklch(0.6 var(--vivid) var(--hue));
   --success: oklch(0.74 0.09 155);
   --success-soft: oklch(0.3 0.03 155);
   --warning: oklch(0.8 0.1 80);
   --warning-soft: oklch(0.3 0.03 80);
   --danger-soft: oklch(0.3 0.04 25);
 }
+
+/* ── Colour palettes (account menu → Colour). Sage is the default above.
+   Lightness never changes, only hue and colourfulness, so text contrast is the same in every palette. */
+html[data-accent="ocean"]    { --hue: 235; --vivid: 0.075; }
+html[data-accent="lavender"] { --hue: 295; --vivid: 0.075; }
+html[data-accent="clay"]     { --hue: 45;  --vivid: 0.085; }
+html[data-accent="rose"]     { --hue: 5;   --vivid: 0.075; }
+html[data-accent="slate"]    { --hue: 260; --vivid: 0.025; --tint: 0.6; }
 
 @layer base {
   * {
@@ -108,5 +121,95 @@
   }
   html {
     @apply font-sans;
+    /* 15px instead of the browser's 16px: all text and spacing (rem-based) shrink a step.
+       A percentage, so people who set a bigger browser font still get it. */
+    font-size: 93.75%;
   }
+}
+
+/* ── Landing page background: a soft "mesh gradient".
+   Four big, blurred colour fields overlap and blend; each drifts and breathes on its own slow loop,
+   so the mix keeps shifting gently. A fine grain on top keeps it from looking flat or banded.
+   Colours come from --hue (the chosen palette) and its neighbours, so it follows the palette;
+   --tint keeps Slate grey-ish. It fades out towards the bottom so the rest of the page stays calm. */
+.landing-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+.landing-glow span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.8;
+  will-change: transform;
+  animation: mesh-a 16s ease-in-out infinite alternate;
+}
+.landing-glow span:nth-child(1) {
+  top: -22vmax; left: -12vmax; width: 60vmax; height: 60vmax;
+  --c: oklch(0.86 calc(0.085 * var(--tint)) var(--hue));
+}
+.landing-glow span:nth-child(2) {
+  top: -18vmax; right: -16vmax; width: 55vmax; height: 55vmax;
+  --c: oklch(0.88 calc(0.075 * var(--tint)) calc(var(--hue) + 55));
+  animation-name: mesh-b;
+  animation-duration: 19s;
+}
+.landing-glow span:nth-child(3) {
+  top: 18vh; left: 18vw; width: 46vmax; height: 46vmax;
+  --c: oklch(0.9 calc(0.065 * var(--tint)) calc(var(--hue) - 50));
+  animation-name: mesh-c;
+  animation-duration: 17s;
+}
+.landing-glow span:nth-child(4) {
+  top: 34vh; right: -6vw; width: 40vmax; height: 40vmax;
+  --c: oklch(0.9 calc(0.055 * var(--tint)) calc(var(--hue) + 120));
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+.landing-glow span { background: radial-gradient(circle, var(--c) 0%, transparent 68%); }
+
+/* Grain: tiny SVG noise, blended softly over the colours */
+.landing-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+
+/* Dark mode: the same fields in deep, low-light tones */
+.dark .landing-glow span { opacity: 0.6; }
+.dark .landing-glow span:nth-child(1) { --c: oklch(0.4 calc(0.09 * var(--tint)) var(--hue)); }
+.dark .landing-glow span:nth-child(2) { --c: oklch(0.38 calc(0.08 * var(--tint)) calc(var(--hue) + 55)); }
+.dark .landing-glow span:nth-child(3) { --c: oklch(0.36 calc(0.07 * var(--tint)) calc(var(--hue) - 50)); }
+.dark .landing-glow span:nth-child(4) { --c: oklch(0.36 calc(0.06 * var(--tint)) calc(var(--hue) + 120)); }
+.dark .landing-glow::after { opacity: 0.22; mix-blend-mode: overlay; }
+
+@keyframes mesh-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(18vw, 10vh) scale(1.25); }
+  66%  { transform: translate(6vw, 22vh) scale(0.9); }
+  100% { transform: translate(-8vw, 8vh) scale(1.1); }
+}
+@keyframes mesh-b {
+  0%   { transform: translate(0, 0) scale(1.05); }
+  33%  { transform: translate(-20vw, 14vh) scale(0.85); }
+  66%  { transform: translate(-8vw, -6vh) scale(1.2); }
+  100% { transform: translate(-14vw, 20vh) scale(1); }
+}
+@keyframes mesh-c {
+  0%   { transform: translate(0, 0) scale(0.95); }
+  33%  { transform: translate(14vw, -14vh) scale(1.2); }
+  66%  { transform: translate(-12vw, -4vh) scale(0.9); }
+  100% { transform: translate(-4vw, 10vh) scale(1.1); }
+}
+/* People who turn off motion in their system settings get the gradient without the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .landing-glow span { animation: none; }
 }
