@@ -45,16 +45,16 @@ function leanInput(input: AnswerInput): AnswerInput {
 /**
  * Streams the answer, falling back to Gemma if Flash Lite can't answer.
  * `onModel` reports which model (and which chunks) the answer is really using,
- * so citations are mapped against the right list.
+ * so citations are mapped against the right list, and which API key it's on.
  */
 export async function* answerWithFallback(
   input: AnswerInput,
-  onModel: (model: string, usedInput: AnswerInput) => void,
+  onModel: (model: string, usedInput: AnswerInput, key: "main" | "backup") => void,
 ): AsyncGenerator<string> {
   let started = false;
 
   try {
-    onModel(ANSWER_MODEL, input);
+    onModel(ANSWER_MODEL, input, "main");
     for await (const piece of streamAnswer(input, ANSWER_MODEL)) {
       started = true;
       yield piece;
@@ -66,9 +66,10 @@ export async function* answerWithFallback(
       // Not a reached limit (or no backup key): straight to Gemma
       console.warn(`${ANSWER_MODEL} failed (${describe(err)}); falling back to ${FALLBACK_ANSWER_MODEL}`);
     } else {
-      // Same model, same full prompt, other key (onModel already reported this model + input)
+      // Same model, same full prompt, other key
       console.warn(`${ANSWER_MODEL} limit reached on the main key; trying the backup key`);
       try {
+        onModel(ANSWER_MODEL, input, "backup");
         for await (const piece of streamAnswer(input, ANSWER_MODEL, backupAi)) {
           started = true;
           yield piece;
@@ -85,7 +86,7 @@ export async function* answerWithFallback(
   const lean = leanInput(input);
   for (let attempt = 0; ; attempt++) {
     try {
-      onModel(FALLBACK_ANSWER_MODEL, lean);
+      onModel(FALLBACK_ANSWER_MODEL, lean, "main");
       for await (const piece of streamAnswer(lean, FALLBACK_ANSWER_MODEL)) {
         started = true;
         yield piece;

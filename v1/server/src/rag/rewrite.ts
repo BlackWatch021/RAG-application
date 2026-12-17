@@ -17,9 +17,22 @@ const MAX_ANSWER_CHARS = 300; // the rewrite only needs the topic, not the whole
 // The circuit breaker: model → time until which it's skipped. Not in the map = fine to try.
 const skipUntil = new Map<string, number>();
 
-export async function rewriteQuestion(history: HistoryTurn[], question: string): Promise<string> {
+/**
+ * Who produced the search question: a model id, "not-needed" (first message, no history)
+ * or "previous-question" (both Gemmas failed, so the previous question was put in front).
+ */
+export type RewrittenBy = string;
+
+export async function rewriteQuestion(
+  history: HistoryTurn[],
+  question: string,
+  onRewritten?: (by: RewrittenBy) => void, // optional: the chat route reports it to the UI in dev mode
+): Promise<string> {
   // First message of a chat: nothing to rewrite, and it saves an LLM call
-  if (history.length === 0) return question;
+  if (history.length === 0) {
+    onRewritten?.("not-needed");
+    return question;
+  }
 
   const conversation = history
     .map((turn) => {
@@ -68,6 +81,7 @@ Latest question: ${question}`;
         .trim();
       if (rewritten) {
         skipUntil.delete(model); // it works (again)
+        onRewritten?.(model);
         return rewritten;
       }
     } catch (err) {
@@ -84,6 +98,7 @@ Latest question: ${question}`;
   // with the previous question in front: "Am I covered for dental? What about my wife?"
   // Only the SEARCH sees this; the answer still gets the original question + history.
   const previous = history[history.length - 1].question; // history is oldest first
+  onRewritten?.("previous-question");
   return `${previous} ${question}`;
 }
 
