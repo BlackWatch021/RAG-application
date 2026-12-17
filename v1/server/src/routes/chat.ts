@@ -1,5 +1,6 @@
 // Asking questions (DESIGN.md section 6). The answer streams back over SSE:
-//   event: meta     { searchQuestion, model }     what was searched, which model answers
+//   event: meta     { searchQuestion, model, key, rewrittenBy }   what was searched, which model
+//                   answers on which API key, and who rewrote the question (shown in dev mode)
 //   event: token    "Yes, dental…"               repeated as the text arrives
 //   event: sources  [{ fileName, page }]
 //   event: done     { messageId }
@@ -72,7 +73,8 @@ chatRouter.post("/spaces/:spaceId/chat", async (req, res) => {
   const stream = startSse(res);
   try {
     // 1. Rewrite follow-ups so the search understands them (first message: no call)
-    const searchQuestion = await rewriteQuestion(history, question);
+    let rewrittenBy = "not-needed";
+    const searchQuestion = await rewriteQuestion(history, question, (by) => (rewrittenBy = by));
 
     // 2. Embed the (rewritten) question and search this space only
     const chunks = await searchChunks(space.id, await embedQuery(searchQuestion));
@@ -87,14 +89,14 @@ chatRouter.post("/spaces/:spaceId/chat", async (req, res) => {
 
     if (chunks.length === 0) {
       // No ready documents in this space: no need to spend an LLM call
-      stream.send("meta", { searchQuestion, model: null });
+      stream.send("meta", { searchQuestion, model: null, key: null, rewrittenBy });
       answer = NOT_FOUND_ANSWER;
       stream.send("token", answer);
     } else {
       // 3. Stream the answer (Flash Lite, or Gemma if Flash Lite can't)
-      const pieces = answerWithFallback(usedInput, (model, input) => {
+      const pieces = answerWithFallback(usedInput, (model, input, key) => {
         usedInput = input;
-        stream.send("meta", { searchQuestion, model });
+        stream.send("meta", { searchQuestion, model, key, rewrittenBy });
       });
       for await (const piece of pieces) {
         if (stream.closed) break; // the user left: stop spending tokens
