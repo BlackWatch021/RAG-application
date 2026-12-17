@@ -4,6 +4,7 @@ import { CircleAlert, Sparkles } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { AnswerText } from "@/components/chat/answer-text";
 import { Composer } from "@/components/chat/composer";
+import { ModelInfo } from "@/components/chat/model-info";
 import { Skeleton } from "@/components/ui/skeleton";
 import { hasReadyDocument, useDocuments } from "@/hooks/use-documents";
 import { useChat, type PendingTurn } from "@/hooks/use-chat";
@@ -56,6 +57,7 @@ export function ChatPanel({ space }: { space: Space }) {
               {history.map((m) => (
                 <Turn key={m.id} question={m.question}>
                   <AnswerText text={m.answer} sources={m.sources} />
+                  <ModelInfo meta={m.meta} question={m.question} />
                 </Turn>
               ))}
               {pending && <PendingAnswer turn={pending} />}
@@ -93,10 +95,13 @@ export function ChatPanel({ space }: { space: Space }) {
 function Turn({ question, children }: { question: string; children: React.ReactNode }) {
   return (
     <li className="grid gap-4">
-      <div className="bg-secondary ml-auto max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-[15px] whitespace-pre-wrap">
+      <div className="bg-secondary ml-auto max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-[14px] whitespace-pre-wrap">
         {question}
       </div>
-      <div>{children}</div>
+      {/* The reply's bubble: left side, white card with a thin border (the question is the grey bubble on the right) */}
+      <div className="bg-card mr-auto w-fit max-w-[90%] min-w-0 rounded-2xl rounded-bl-md border px-4 py-3 shadow-xs">
+        {children}
+      </div>
     </li>
   );
 }
@@ -109,6 +114,7 @@ function PendingAnswer({ turn }: { turn: PendingTurn }) {
       ) : (
         <AnswerText text={turn.answer} sources={turn.sources} streaming={turn.state === "streaming"} />
       )}
+      <ModelInfo meta={turn.meta} question={turn.question} />
       {turn.state === "stopped" && <p className="text-muted-foreground mt-2 text-xs">Stopped. This answer wasn&apos;t saved.</p>}
       {turn.state === "error" && (
         <p className="text-destructive mt-2 flex items-start gap-1.5 text-sm">

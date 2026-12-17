@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { meKey } from "@/hooks/use-me";
 import { api, errorMessage, toApiError } from "@/lib/api";
 import { readSse } from "@/lib/sse";
-import type { Message, Source } from "@/lib/types";
+import type { AnswerMeta, Message, Source } from "@/lib/types";
 
 export const messagesKey = (spaceId: string) => ["spaces", spaceId, "messages"] as const;
 
@@ -19,6 +19,7 @@ export type PendingTurn = {
   // stopped: the user pressed Stop · error: something failed
   state: "searching" | "streaming" | "stopped" | "error";
   error?: string;
+  meta?: AnswerMeta; // which models are at work (shown in dev mode)
 };
 
 export function useChat(spaceId: string) {
@@ -57,7 +58,8 @@ export function useChat(spaceId: string) {
         if (!response.ok) throw await toApiError(response);
 
         for await (const { event, data } of readSse(response)) {
-          if (event === "token") update({ answer: turn.answer + String(data), state: "streaming" });
+          if (event === "meta") update({ meta: data as AnswerMeta });
+          else if (event === "token") update({ answer: turn.answer + String(data), state: "streaming" });
           else if (event === "sources") update({ sources: data as Source[] });
           else if (event === "error") throw new Error((data as { error: string }).error);
           else if (event === "done") {
@@ -67,6 +69,7 @@ export function useChat(spaceId: string) {
               answer: turn.answer,
               sources: turn.sources,
               createdAt: new Date().toISOString(),
+              meta: turn.meta,
             };
             queryClient.setQueryData<Message[]>(messagesKey(spaceId), (list) => [...(list ?? []), saved]);
             setPending(null);

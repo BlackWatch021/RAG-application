@@ -44,12 +44,21 @@ export type Source = {
   refs?: number[]; // which [n] markers in the answer point here (missing on older messages)
 };
 
+/** Which models produced an answer (the chat stream's "meta" event). Shown in dev mode only. */
+export type AnswerMeta = {
+  searchQuestion: string; // what the search actually looked for
+  model: string | null; // the model that answered (null: no documents, no LLM call)
+  key: "main" | "backup" | null; // which Gemini API key
+  rewrittenBy: string; // a model id, "not-needed" or "previous-question"
+};
+
 export type Message = {
   id: number;
   question: string;
   answer: string;
   sources: Source[];
   createdAt: string;
+  meta?: AnswerMeta; // only for answers given in this browser session (not saved on the server)
 };
 
 /** One live status change from GET /spaces/:id/documents/events */
